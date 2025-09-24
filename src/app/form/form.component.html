@@ -1,0 +1,81 @@
+<p>form works!</p>
+
+<div class="form-container">
+
+<form class="form"  [formGroup]="form">
+
+  <mat-form-field >
+
+    <mat-label>Email</mat-label>
+
+    <input matInput formControlName="emailFormControl" placeholder="pat@example.com">
+
+    <mat-error *ngIf="form.get('emailFormControl')?.hasError('email') && !form.get('emailFormControl')?.hasError('required')">
+      Please enter a valid email address
+    </mat-error>
+
+    <mat-error  *ngIf="form.get('emailFormControl')?.hasError('required')">
+      Email is <strong>required</strong>
+    </mat-error>
+
+  </mat-form-field>
+
+
+  <mat-form-field  >
+
+    <mat-label>PhoneNumber</mat-label>
+
+    <input matInput formControlName="phoneFormControl" placeholder="Enter a  PhoneNumber">
+
+    <mat-error *ngIf="form.get('phoneFormControl')?.hasError('phone') && !form.get('phoneFormControl')?.hasError('required')">
+      Please enter a valid email address
+    </mat-error>
+
+    <mat-error  *ngIf="form.get('phoneFormControl')?.hasError('required')">
+      Email is <strong>required</strong>
+    </mat-error>
+
+  </mat-form-field>
+
+  <button mat-mini-fab color="primary" aria-label="Example icon button with a menu icon">
+          <mat-icon (click)="onSubmit()">save_as</mat-icon>
+  </button>
+
+</form>
+
+
+<div>
+
+  <mat-tree    class="tree" [dataSource]="dataSource" [treeControl]="treeControl">
+  <mat-tree-node *matTreeNodeDef="let node" matTreeNodeToggle matTreeNodePadding>
+    <button mat-icon-button disabled></button>
+    <mat-checkbox class="checklist-leaf-node"
+                  [checked]="checklistSelection.isSelected(node)"
+                  (change)="todoLeafItemSelectionToggle(node)">{{node.item}}</mat-checkbox>
+  </mat-tree-node>
+
+  <mat-tree-node *matTreeNodeDef="let node; when: hasNoContent" matTreeNodePadding>
+    <button mat-icon-button disabled></button>
+    <mat-form-field appearance="fill">
+      <mat-label>New item...</mat-label>
+      <input matInput #itemValue placeholder="Ex. Lettuce">
+    </mat-form-field>
+    <button mat-button (click)="saveNode(node, itemValue.value)">Save</button>
+  </mat-tree-node>
+
+  <mat-tree-node *matTreeNodeDef="let node; when: hasChild" matTreeNodePadding>
+    <button mat-icon-button matTreeNodeToggle
+            [attr.aria-label]="'Toggle ' + node.item">
+      <mat-icon class="mat-icon-rtl-mirror">
+        {{treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'}}
+      </mat-icon>
+    </button>
+    <mat-checkbox [checked]="descendantsAllSelected(node)"
+                  [indeterminate]="descendantsPartiallySelected(node)"
+                  (change)="todoItemSelectionToggle(node)">{{node.item}}</mat-checkbox>
+    <button mat-icon-button (click)="addNewItem(node)"><mat-icon>add</mat-icon></button>
+  </mat-tree-node>
+</mat-tree>
+
+</div>
+</div>

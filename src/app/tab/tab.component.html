@@ -1,0 +1,64 @@
+<p>tab works!</p>
+<div class="tooltip-container">
+
+
+<button class="tooltip" mat-raised-button
+        matTooltip="This is the the tooltip"
+        aria-label="Button that displays a tooltip when focused or hovered over">
+  ToolTip
+</button>
+
+
+<div>
+
+  <mat-form-field class="example-chip-list" >
+  <mat-label>Enter your own thing</mat-label>
+  <mat-chip-list #chipList aria-label="Fruit selection">
+    <mat-chip *ngFor="let fruit of fruits" (removed)="remove(fruit)">
+      {{fruit.name}}
+      <button matChipRemove>
+        <mat-icon>cancel</mat-icon>
+      </button>
+    </mat-chip>
+    <input placeholder="New fruit..."
+           [matChipInputFor]="chipList"
+           [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+           [matChipInputAddOnBlur]="addOnBlur"
+           (matChipInputTokenEnd)="add($event)">
+  </mat-chip-list>
+</mat-form-field>
+
+
+
+</div>
+<mat-form-field appearance="fill">
+  <mat-label>Select color</mat-label>
+  <mat-select>
+    <mat-option value="Blue">Blue</mat-option>
+    <mat-option value="Pink">Pink</mat-option>
+        <mat-option value="Black">Black</mat-option>
+
+  </mat-select>
+</mat-form-field>
+
+<mat-radio-group color= 'warn' >
+  <mat-radio-button value="cat">Cat
+  </mat-radio-button>
+
+  <mat-radio-button value="dog">Dog
+  </mat-radio-button>
+</mat-radio-group>
+
+
+<mat-slider
+  thumbLabel
+  [displayWith]="formatLabel"
+  tickInterval="100"
+  step="100"
+  min="1"
+  max="10000"
+  aria-label="units"></mat-slider>
+
+
+  <button mat-stroked-button (click)="openSnackBar()"> snack-bar</button>
+</div>

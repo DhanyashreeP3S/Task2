@@ -1,0 +1,45 @@
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+}
+
+.btn {
+  display: flex;
+  gap: 10px;
+}
+.menubtn {
+  border: none;
+}
+.icon {
+  border: none;
+  background-color: #1f1f63d7;
+  border-radius: 3px;
+  color: white;
+  padding-top: 3px;
+  /* padding: 2px; */
+}
+.icon:hover {
+  cursor: pointer;
+}
+.drawer-container {
+  height: calc(100vh - 74px);
+}
+.sidebar {
+  width: 100px;
+  height: 510px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background-color: #1f1f63d7;
+  color: white;
+  padding: 10px 0px 0px 20px;
+  font-size: 20px;
+}
+span:hover {
+  cursor: pointer;
+  color: rgba(134, 40, 241, 0.674);
+  background-color: white;
+  height: 30px;
+  border-radius: 5px 0px 0px 5px;
+  padding-left: 3px;
+}

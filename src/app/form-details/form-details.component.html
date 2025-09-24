@@ -1,0 +1,113 @@
+<p>form-details works!</p>
+
+<mat-stepper orientation="vertical" [linear]="isLinear" #stepper>
+  <mat-step [stepControl]="dialogName">
+    <form [formGroup]="dialogName">
+      <ng-template matStepLabel>Name & Favorite Animal</ng-template>
+      <mat-form-field appearance="fill">
+        <mat-label>What's your name?</mat-label>
+        <input  matInput formControlName="dialogname" />
+      </mat-form-field>
+      <div>
+        <button mat-raised-button  (click)="openDialog()">Pick one</button>
+      </div>
+      <div>
+        <button mat-button matStepperNext>Next</button>
+      </div>
+    </form>
+  </mat-step>
+
+  <mat-step [stepControl]="firstFormGroup">
+    <form [formGroup]="firstFormGroup">
+      <ng-template matStepLabel>FirstName </ng-template>
+      <mat-form-field appearance="fill">
+        <mat-label>FirstName</mat-label>
+        <input
+          matInput
+          placeholder="First name"
+          formControlName="firstCtrl"
+          required
+        />
+      </mat-form-field>
+      <div>
+                <button mat-button matStepperPrevious>Back</button>
+
+        <button mat-button matStepperNext>Next</button>
+      </div>
+    </form>
+  </mat-step>
+  <mat-step [stepControl]="secondFormGroup">
+    <form [formGroup]="secondFormGroup">
+      <ng-template matStepLabel>LastName</ng-template>
+      <mat-form-field appearance="fill">
+        <mat-label>LastName</mat-label>
+        <input
+          matInput
+          formControlName="secondCtrl"
+          placeholder="LastName"
+          required
+        />
+      </mat-form-field>
+      <div>
+        <button mat-button matStepperPrevious>Back</button>
+        <button mat-button matStepperNext>Next</button>
+      </div>
+    </form>
+  </mat-step>
+
+  <mat-step [stepControl]="ageFormgroup">
+    <form [formGroup]="ageFormgroup">
+      <ng-template matStepLabel>Age</ng-template>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Age</mat-label>
+
+        <input
+          type="text"
+          placeholder="Age pick one "
+          aria-label="Number"
+          matInput
+          formControlName="age"
+          [matAutocomplete]="auto"
+        />
+      </mat-form-field>
+
+      <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete">
+        <mat-option
+          *ngFor="let option of filteredOptions | async"
+          [value]="option"
+        >
+          {{ option }}
+        </mat-option>
+      </mat-autocomplete>
+    </form>
+                    <button mat-button matStepperPrevious>Back</button>
+
+    <button mat-button matStepperNext>Next</button>
+  </mat-step>
+
+  <mat-step>
+    <ng-template matStepLabel>Done</ng-template>
+    <p>You are now done.</p>
+    <div>
+      <button mat-button matStepperPrevious>Back</button>
+      <button mat-button (click)="stepper.reset()">Reset</button>
+      <button mat-button (click)="submit()">Submit</button>
+    </div>
+  </mat-step>
+</mat-stepper>
+
+<p
+  style="
+    color: rgba(0, 0, 255, 0.655);
+    text-align: center;
+    font-weight: bolder;
+    font-size: 40px;
+  "
+>
+  Data
+</p>
+<p>FirstName: {{ firstValue }}</p>
+<p>SecondName: {{ secondValue }}</p>
+<p>Age:{{ ageValue }}</p>
+<p>Favorite Animal:{{animalValue}}</p>

@@ -1,0 +1,9 @@
+<mat-nav-list>
+  <div mat-list-item *ngFor="let i of data.id"  >
+
+<span style="color: crimson;">{{data.value}}   </span> <br>
+    <span mat-line>{{ data.message[i - data.id[0]] }}</span>
+ <mat-icon (click)="close($event)">close</mat-icon>
+  </div>
+</mat-nav-list>
+
